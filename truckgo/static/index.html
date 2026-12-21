@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruckGo · Load Board</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>TruckGo</h1>
+    <p>Post loads, find loads, and check whether a rate is fair before you book.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Rate check</h2>
+      <form id="estimate-form" class="grid">
+        <select name="origin" class="city" required></select>
+        <select name="destination" class="city" required></select>
+        <select name="equipment">
+          <option value="dry_van">Dry van</option>
+          <option value="reefer">Reefer</option>
+          <option value="flatbed">Flatbed</option>
+        </select>
+        <input name="diesel_price" type="number" step="0.01" min="0.5" placeholder="Diesel $/gal (3.75)" />
+        <button>Estimate</button>
+      </form>
+      <p id="estimate-result" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Post a load</h2>
+      <form id="post-form" class="grid">
+        <input name="shipper" placeholder="Shipper name" required />
+        <select name="origin" class="city" required></select>
+        <select name="destination" class="city" required></select>
+        <select name="equipment">
+          <option value="dry_van">Dry van</option>
+          <option value="reefer">Reefer</option>
+          <option value="flatbed">Flatbed</option>
+        </select>
+        <input name="weight_lbs" type="number" min="1" max="48000" placeholder="Weight (lbs)" required />
+        <input name="pickup_date" type="date" required />
+        <input name="offered_rate" type="number" min="1" step="1" placeholder="Offered rate ($)" required />
+        <button>Post load</button>
+      </form>
+      <p id="post-result" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Available loads</h2>
+        <form id="filter-form" class="filters">
+          <select name="origin" class="city"><option value="">Any origin</option></select>
+          <select name="equipment">
+            <option value="">Any trailer</option>
+            <option value="dry_van">Dry van</option>
+            <option value="reefer">Reefer</option>
+            <option value="flatbed">Flatbed</option>
+          </select>
+          <select name="sort">
+            <option value="pickup">Soonest pickup</option>
+            <option value="rate_per_mile">Best $/mile</option>
+            <option value="rate">Highest rate</option>
+          </select>
+        </form>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Lane</th><th>Trailer</th><th>Pickup</th><th>Miles</th><th>Rate</th><th>$/mi</th><th>vs. estimate</th><th></th></tr>
+        </thead>
+        <tbody id="loads"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
